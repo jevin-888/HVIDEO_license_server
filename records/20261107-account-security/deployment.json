@@ -1,0 +1,19 @@
+{
+  "image": "sha256:934380eb46237c1177ecce6dae57bd8d6923667f3069ee689eb18613a0623382",
+  "tag": "license-server:account-security-20261107",
+  "health_http": 200,
+  "admin_http": 200,
+  "anonymous_protected_http": 401,
+  "audit_authenticated_http": 200,
+  "password_invalid_length_http": 400,
+  "existing_admin_session_survives": true,
+  "login_records_table_created": true,
+  "real_peer_ip_only": true,
+  "geo_lookup_enabled": true,
+  "admin_html_sha256": "24772942b3cebcd16f34f22860ede4403f2c703f059283f7f37227e4ac27023a",
+  "audit_record_count_at_deploy": 0,
+  "restart_count": 0,
+  "previous_image": "sha256:d1ff3e6980dd22d396e04bc9a61c7b632820b654fae4789b7d9fda42044a7f8c",
+  "backup": "/opt/license-server/backups/account-security-20261107",
+  "deployed_at": "2026-11-07T19:20:58.680164+08:00"
+}

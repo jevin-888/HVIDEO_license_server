@@ -1,0 +1,11 @@
+{
+  "externalAdminHttp": 200,
+  "auditPageVisible": true,
+  "passwordDialogVisible": true,
+  "externalClientIp": "223.104.83.69",
+  "externalClientRegion": "中国 / 广东省 / 深圳",
+  "forwardedHeaderSpoofIgnored": true,
+  "failedLoginRecorded": true,
+  "syntheticAuditRecordRemoved": true,
+  "pageErrors": []
+}

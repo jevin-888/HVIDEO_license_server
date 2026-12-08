@@ -1,0 +1,13 @@
+target
+.env
+.env.*
+backups
+*.tar
+*.dat
+frp_*
+docs
+scripts/*
+!scripts/init-db.sql
+examples
+
+secrets

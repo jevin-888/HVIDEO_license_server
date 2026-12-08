@@ -1,0 +1,55 @@
+{
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "devPath": "dist",
+    "distDir": "dist",
+    "withGlobalTauri": false
+  },
+  "package": {
+    "productName": "HVIDEO管理后台",
+    "version": "1.0.1"
+  },
+  "tauri": {
+    "allowlist": {
+      "all": false
+    },
+    "bundle": {
+      "active": true,
+      "targets": [
+        "nsis"
+      ],
+      "identifier": "com.hvideo.license-admin",
+      "icon": [
+        "icons/icon.ico"
+      ],
+      "shortDescription": "HVideo 云端 License 管理后台",
+      "longDescription": "HVideo 云端 License 管理后台桌面端",
+      "category": "Utility",
+      "windows": {
+        "webviewInstallMode": {
+          "type": "downloadBootstrapper",
+          "silent": true
+        }
+      }
+    },
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "HVIDEO管理后台",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 700,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "decorations": true,
+        "url": "http://60.205.127.117:8080/admin"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "hvideo-license-admin"
+version = "1.0.1"
+description = "HVideo 云端 License 管理后台桌面端"
+authors = ["HVideo"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.8", features = ["dialog"] }
+
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+

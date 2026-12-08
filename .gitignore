@@ -1,0 +1,11 @@
+/target/
+/desktop-admin/target/
+/desktop-admin/node_modules/
+/artifacts/
+/release/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+.DS_Store

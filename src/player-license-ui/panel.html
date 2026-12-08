@@ -1,0 +1,70 @@
+<section class="player-license-panel">
+  <header class="player-license-heading"><div><span class="player-eyebrow">设备授权管理</span><h2>播放器授权</h2><p>查找设备、配置权限，一次完成云端签发。</p></div><div class="player-mode-actions"><div class="player-mode-switch" aria-label="授权模式"><button id="player-mode-single" type="button" aria-pressed="true">单台授权</button><button id="player-mode-batch" type="button" aria-pressed="false">批量授权</button></div><button id="player-license-refresh" type="button" class="player-secondary">刷新授权</button></div></header>
+  <div class="player-license-layout">
+    <section class="player-license-form" aria-label="播放器授权配置">
+      <section class="player-section">
+        <div class="player-section-title"><span>01</span><div><h3>选择设备</h3></div></div>
+        <div class="player-license-device-search"><label for="player-device-serial">设备序列号</label><div><input id="player-device-serial" type="search" maxlength="255" autocomplete="off" placeholder="输入完整或部分序列号"><button id="player-device-search" type="button">查找</button></div><label class="player-device-label" for="player-device">匹配设备</label><select id="player-device" aria-label="匹配设备" disabled><option value="">输入序列号查找设备</option></select></div>
+        <div id="player-batch-picker" hidden>
+          <fieldset id="player-batch-selection">
+            <div class="player-batch-filters"><label id="player-batch-agent-label">代理商<select id="player-batch-agent"><option value="">全部代理商</option></select></label><label>分组<select id="player-batch-group"><option value="">全部分组</option></select></label><label>设备型号<select id="player-batch-model"><option value="">全部型号</option></select></label></div>
+            <label class="player-batch-serial-label">多个设备序列号（选填）<textarea id="player-batch-serials" rows="2" maxlength="100000" placeholder="按换行、逗号或空格分隔；留空时按上方筛选选择设备"></textarea></label>
+            <div class="player-batch-toolbar"><span id="player-batch-selection-status" role="status">正在载入设备…</span><button id="player-batch-select-all" type="button" class="secondary">选择筛选结果</button><button id="player-batch-clear" type="button" class="secondary">清空选择</button></div>
+            <p id="player-batch-match-message" class="player-batch-notice" role="status"></p>
+            <div class="player-batch-table-wrap"><table class="player-batch-table"><thead><tr><th>选择</th><th>序列号</th><th>型号</th><th>分组</th><th>现有授权到期</th></tr></thead><tbody id="player-batch-devices"></tbody></table></div>
+          </fieldset>
+        </div>
+      </section>
+      <section class="player-section">
+        <div class="player-section-title"><span>02</span><div><h3>客户资料</h3></div></div>
+        <div class="player-license-grid"><label>客户名称<input id="player-customer" maxlength="255" placeholder="例如：HVIDEO"></label><label>供应商<input id="player-supplier" maxlength="255" placeholder="所属代理商或供应商"></label><label>联系人<input id="player-contact" maxlength="255" placeholder="选填"></label><label class="player-wide">地址<input id="player-address" maxlength="255" placeholder="客户所在地址（选填）"></label></div>
+        <label id="player-batch-preserve-label" class="player-batch-check" hidden><input id="player-batch-preserve" type="checkbox" checked>沿用每台设备最近的客户与供应商资料；没有资料时使用上方默认值</label>
+      </section>
+      <section class="player-section">
+        <div class="player-section-title"><span>03</span><div><h3>授权期限与容量</h3></div></div>
+        <div id="player-batch-time" class="player-batch-time" hidden><label>时间操作<select id="player-batch-time-mode"><option value="uniform">统一到期日</option><option value="renew">按各设备到期日续期</option></select></label><label id="player-batch-months-label" hidden>续期时长<select id="player-batch-months"><option value="1">1 个月</option><option value="3">3 个月</option><option value="6">6 个月</option><option value="12" selected>1 年</option><option value="36">3 年</option></select></label><p>已过期或首次授权的设备从今天起计算。</p></div>
+        <div class="player-license-grid player-period-grid"><label>授权到期<input id="player-expiry" type="date"></label><label>输入通道数<input id="player-channels" type="number" min="0" step="1" value="1"><small>0 表示不限通道</small></label><label>商业模式<select id="player-usage"><option value="buyout">正常销售</option><option value="rent">租赁</option><option value="installment">分期</option></select></label></div>
+        <div class="player-duration-bar"><span>快捷期限</span><div id="player-quick-dates" class="player-quick-dates" aria-label="播放器授权期限快捷设置"><button type="button" data-months="1">1 个月</button><button type="button" data-months="3">3 个月</button><button type="button" data-months="6">6 个月</button><button type="button" data-years="1">1 年</button><button type="button" data-years="3">3 年</button><button type="button" data-permanent="true">永久</button></div></div>
+        <details class="player-payment"><summary>付款与欠费设置<span>选填</span></summary><div class="player-license-grid"><label>欠费金额<input id="player-arrears" type="number" min="0" step="0.01" value="0"></label><label>付款二维码 URL<input id="player-payment-qr" maxlength="1024" placeholder="https://"></label></div></details>
+      </section>
+      <section class="player-section player-feature-section">
+        <div class="player-section-title"><span>04</span><div><h3>功能与图层</h3></div></div>
+        <fieldset><legend>功能模块 <span id="player-module-count"></span></legend><div id="player-modules" class="player-license-options"></div></fieldset>
+        <fieldset><legend>启用图层 <span id="player-layer-count"></span></legend><div id="player-layers" class="player-license-options"></div></fieldset>
+      </section>
+      <footer class="player-form-footer"><p id="player-license-message" role="status" aria-live="polite"></p><div><span>签发后发布到当前设备</span><button id="player-license-issue" type="button">签发并发布</button></div></footer>
+    </section>
+    <aside class="player-license-side">
+      <section class="player-draft-card" aria-label="授权预览"><div class="player-preview-heading"><span>本次授权预览</span><span class="player-draft-badge">待签发</span></div><h3 id="player-preview-customer">HVIDEO</h3><p id="player-preview-device">尚未选择设备</p><div class="player-preview-stats"><div><span>到期日期</span><strong id="player-preview-expiry">—</strong></div><div><span>输入通道</span><strong id="player-preview-channels">1</strong></div></div><dl class="player-preview-details"><div><dt>供应商</dt><dd id="player-preview-supplier">—</dd></div><div><dt>商业模式</dt><dd id="player-preview-usage">正常销售</dd></div><div><dt>功能模块</dt><dd id="player-preview-modules">—</dd></div><div><dt>启用图层</dt><dd id="player-preview-layers">—</dd></div></dl></section>
+      <section class="player-license-history"><div class="player-history-heading"><h3>最近一次授权</h3><span>每台设备一条</span></div><p class="player-history-description">选择设备后查看最近授权，可直接回填续签或下载。</p><div id="player-license-empty" class="player-history-empty"><span>暂无授权记录</span><p>选择设备后显示最近一次授权信息。</p></div><div id="player-license-records" class="player-license-records" aria-live="polite"></div></section>
+      <p class="player-delivery-note">普通模式下，设备在下次云端同步时应用新授权。网络 VOD 模式使用 VOD 服务器授权。</p>
+    </aside>
+  </div>
+  <dialog id="player-batch-dialog" aria-labelledby="player-batch-dialog-title">
+    <h3 id="player-batch-dialog-title">确认批量授权</h3><p id="player-batch-summary" role="status"></p>
+    <div class="player-batch-table-wrap"><table class="player-batch-table"><thead><tr><th>序列号</th><th>客户 / 供应商</th><th>原到期日</th><th>新到期日</th><th>处理结果</th></tr></thead><tbody id="player-batch-preview"></tbody></table></div>
+    <p id="player-batch-progress" role="status" aria-live="polite"></p>
+    <div class="player-batch-dialog-actions"><button id="player-batch-close" type="button" class="secondary">返回修改</button><button id="player-batch-csv" type="button" class="secondary" disabled>导出结果清单</button><button id="player-batch-zip" type="button" class="secondary" disabled>下载授权 ZIP</button><button id="player-batch-retry" type="button" hidden>重试失败项</button><button id="player-batch-confirm" type="button">确认并签发</button></div>
+  </dialog>
+  <style>
+    .player-feature-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px}
+    .player-feature-section .player-section-title{grid-column:1/-1;margin-bottom:0}
+    .player-feature-section fieldset{margin-top:0}
+    .player-license-panel .player-section{padding:8px 18px}
+    .player-license-panel .player-license-heading{margin-bottom:14px}
+    .player-license-panel .player-section-title{margin-bottom:8px}
+    .player-license-panel .player-license-form input:not([type=checkbox]),.player-license-panel .player-license-form select{min-height:32px;padding:6px 9px}
+    .player-license-panel .player-license-grid{gap:6px 10px}
+    .player-license-panel .player-license-device-search{grid-template-columns:96px minmax(170px,1fr) 72px minmax(170px,1fr);gap:6px 8px}
+    .player-license-panel .player-license-form fieldset{margin-top:8px}
+    .player-license-panel .player-license-form legend{margin-bottom:5px}
+    .player-license-panel .player-license-options{gap:4px}
+    .player-license-panel .player-license-options label{min-height:28px;padding:4px 6px;font-size:10px}
+    .player-license-panel .player-payment{margin-top:8px;padding-top:7px}
+    .player-license-panel .player-duration-bar{margin-top:8px}
+    .player-license-panel .player-form-footer{padding:8px 18px}
+    @media(max-width:800px){.player-feature-section{grid-template-columns:1fr}.player-feature-section .player-section-title{grid-column:auto}}
+    @media(max-width:800px){.player-license-panel .player-license-device-search{grid-template-columns:100px minmax(0,1fr)}}
+    @media(max-width:540px){.player-license-panel .player-license-device-search{grid-template-columns:1fr}}
+  </style>
+</section>

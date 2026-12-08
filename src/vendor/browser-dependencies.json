@@ -1,0 +1,37 @@
+[
+  {
+    "package": "crypto-js",
+    "version": "4.1.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/crypto-js/-/crypto-js-4.1.1.tgz",
+    "integrity": "sha512-o2JlM7ydqd3Qk9CA0L4NL6mTzU2sdx96a+oOfPu8Mkl/PK51vSyoi8/rQ8NknZtk44vq15lmhAj9CIAGwgeWKw=="
+  },
+  {
+    "package": "@ffmpeg/ffmpeg",
+    "version": "0.12.10",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@ffmpeg/ffmpeg/-/ffmpeg-0.12.10.tgz",
+    "integrity": "sha512-lVtk8PW8e+NUzGZhPTWj2P1J4/NyuCrbDD3O9IGpSeLYtUZKBqZO8CNj1WYGghep/MXoM8e1qVY1GztTkf8YYQ=="
+  },
+  {
+    "package": "@ffmpeg/util",
+    "version": "0.12.1",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@ffmpeg/util/-/util-0.12.1.tgz",
+    "integrity": "sha512-10jjfAKWaDyb8+nAkijcsi9wgz/y26LOc1NKJradNMyCIl6usQcBbhkjX5qhALrSBcOy6TOeksunTYa+a03qNQ=="
+  },
+  {
+    "package": "@ffmpeg/core",
+    "version": "0.12.6",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/@ffmpeg/core/-/core-0.12.6.tgz",
+    "integrity": "sha512-PrjWBTfGn2WVn9T7wGnzfFwChbqWeZc7tM9vvJZVRadYFUDakfzy7W0LpYC0cvvK0xT82qlBsk38lQhJ/Hps5A=="
+  },
+  {
+    "package": "fflate",
+    "version": "0.8.2",
+    "license": "MIT",
+    "source": "https://registry.npmjs.org/fflate/-/fflate-0.8.2.tgz",
+    "integrity": "sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A=="
+  }
+]

@@ -1,0 +1,54 @@
+services:
+  mysql:
+    # 可选：国内服务器可改用镜像，如 registry.cn-hangzhou.aliyuncs.com/library/mysql:8.0
+    image: mysql:8.0
+    restart: unless-stopped
+    stop_grace_period: 60s   # 给 MySQL 足够时间优雅关闭，避免被 SIGKILL 导致 InnoDB 损坏、出现 RECOVER_YOUR_DATA
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-root}"
+      MYSQL_DATABASE: "${MYSQL_DATABASE:-license}"
+    # 默认映射到 3307 避免与宿主机 3306 冲突；宿主机无 MySQL 时可设 MYSQL_PORT=3306
+    ports:
+      - "${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "sh", "-c", "mysql -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -h localhost -e 'SELECT 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  license-server:
+    build: .
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    environment:
+      DATABASE_URL: "mysql://root:${MYSQL_ROOT_PASSWORD:-root}@mysql:3306/${MYSQL_DATABASE:-license}?charset=utf8mb4"
+      SERVER_PORT: "8080"
+      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET must be set}"
+      SERVER_BASE_URL: "${SERVER_BASE_URL:-http://localhost:8080}"
+      MATERIAL_STORAGE_DIR: "/var/www/materials"
+      LOGIN_GEO_LOOKUP: "${LOGIN_GEO_LOOKUP:-true}"
+      LOGIN_TRUSTED_PROXIES: "${LOGIN_TRUSTED_PROXIES:-}"
+      PLAYER_LICENSE_HMAC_KEY_FILE: "/run/secrets/player-license.key"
+    volumes:
+      - /var/www/materials:/var/www/materials
+      - ./secrets:/run/secrets:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+    name: license_mysql_data   # 固定卷名，避免换目录/项目名后产生新卷导致数据丢失。若之前已有旧卷（如 license-server_mysql_data），升级后首次 up 会新建本卷且为空，需从备份恢复或迁移旧卷数据。

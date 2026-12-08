@@ -1,0 +1,16 @@
+{
+  "passed": [
+    "anonymous management requests rejected before body processing",
+    "admin role and access/refresh token separation",
+    "single-use refresh rotation and logout revoke both token types",
+    "disable/delete/password reset invalidate sessions",
+    "cross-agent group/device mutations forbidden",
+    "local storage upload/hash/ownership/private URL/range download",
+    "combined material JSON filters execute against MySQL",
+    "download flow statistics list per-device usage, paginate detail and enforce agent scope",
+    "signed accounting/idempotency/device quota/rebind full snapshot",
+    "version pagination on real records",
+    "failed restore rolls back; semicolon backup restores; sessions revoked"
+  ],
+  "total": 11
+}

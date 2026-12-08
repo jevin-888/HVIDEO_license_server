@@ -1,0 +1,19 @@
+{
+  "serial": "H202609291010",
+  "source": "device",
+  "isCurrent": true,
+  "expiryTime": 1924920000,
+  "modules": [
+    "TV",
+    "投屏",
+    "霸屏",
+    "fusion",
+    "scene",
+    "vod"
+  ],
+  "historyCount": 7,
+  "licenseSha256": "62e49ad06ea2bbcc56605db29389ec6ba4e0948be5c2e3910c1c88975165184a",
+  "adminResolveDownloadMatch": true,
+  "image": "sha256:05cab6d1273de8f89e9e3fb75d9c2552a6b8bb66804bd68aba2a0f97653ec2d9",
+  "verifiedAt": 1793613069
+}

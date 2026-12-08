@@ -1,0 +1,7 @@
+{
+  "image": "sha256:05cab6d1273de8f89e9e3fb75d9c2552a6b8bb66804bd68aba2a0f97653ec2d9",
+  "previousImage": "sha256:99643f3d995a953b73e115054673b96a5a16778303d5c0b49ff8d2339d164240",
+  "healthHttp": 200,
+  "serial": "H202609291010",
+  "adminResolveDownloadMatch": true
+}

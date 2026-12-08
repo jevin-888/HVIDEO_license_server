@@ -1,0 +1,12 @@
+bindPort = 7000
+
+auth.token = "HvideoFrpTest2026_ChangeMe"
+
+allowPorts = [
+  { start = 18080, end = 18199 }
+]
+
+webServer.addr = "127.0.0.1"
+webServer.port = 7500
+webServer.user = "admin"
+webServer.password = "HvideoFrpAdmin2026"

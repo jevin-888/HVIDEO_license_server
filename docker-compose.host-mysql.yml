@@ -1,0 +1,38 @@
+# 使用宿主机 MySQL（与小程序同实例），不启动 Docker 内 MySQL
+# 使用方式：docker compose -f docker-compose.host-mysql.yml --env-file .env.host-mysql up -d
+
+services:
+  license-server:
+    build: .
+    image: license-server-license-server
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # 容器内通过 host.docker.internal 访问宿主机（Docker 20.10+）
+    volumes:
+      - /var/www/vod-updates:/var/www/vod-updates
+      - /var/www/downloads:/var/www/downloads
+      - /var/www/materials:/var/www/materials
+      - ./secrets:/run/secrets:ro
+    environment:
+      DATABASE_URL: "${DATABASE_URL}"
+      SERVER_PORT: "8080"
+      JWT_SECRET: "${JWT_SECRET:?JWT_SECRET must be set}"
+      JWT_EXPIRATION: "${JWT_EXPIRATION:-7200}"
+      LOGIN_GEO_LOOKUP: "${LOGIN_GEO_LOOKUP:-true}"
+      LOGIN_TRUSTED_PROXIES: "${LOGIN_TRUSTED_PROXIES:-}"
+      RUST_LOG: "info"
+
+      SERVER_BASE_URL: "${SERVER_BASE_URL:-http://60.205.127.117:8080}"
+      MATERIAL_STORAGE_DIR: "/var/www/materials"
+      PLAYER_LICENSE_HMAC_KEY_FILE: "/run/secrets/player-license.key"

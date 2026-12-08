@@ -1,0 +1,12 @@
+{
+  "file": "D:\\HVIDEO\\license-server\\artifacts\\license-server-account-security-20261107-linux-amd64.docker.tar.gz",
+  "bytes": 54173660,
+  "sha256": "3324b712286fb781e54d5c1468af5effeffa7791fe386ab563f501a4518196a0",
+  "image": "license-server:account-security-20261107",
+  "image_id": "sha256:934380eb46237c1177ecce6dae57bd8d6923667f3069ee689eb18613a0623382",
+  "platform": "linux/amd64",
+  "status": "deployed",
+  "build_temp_cleanup": "blocked_by_automatic_approval_pending_manual_cleanup",
+  "deployed_at": "2026-11-07T19:20:58.680164+08:00",
+  "production_backup": "/opt/license-server/backups/account-security-20261107"
+}

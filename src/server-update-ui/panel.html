@@ -1,0 +1,7 @@
+<div class="card">
+<div class="card-title">服务器更新记录</div>
+<p class="hint">每次更新单独保留，失败重试不覆盖历史。云端可直接删除已结束的记录，无需客户端确认；客户端联网同步后不再显示，不删除视频或曲库。每 15 秒自动刷新。</p>
+<form id="history-filters" class="toolbar"><input id="history-machine" placeholder="服务器 ID" aria-label="服务器 ID" maxlength="39"><input id="history-package" placeholder="更新包名称" aria-label="更新包名称" maxlength="512"><select id="history-status" aria-label="状态"><option value="-1">全部状态</option><option value="0">等待更新</option><option value="1">更新中</option><option value="2">已完成</option><option value="3">失败</option></select><button class="btn btn-primary" type="submit">查询</button><button id="history-delete-failed" class="btn btn-danger" type="button">批量删除失败记录</button></form>
+<p class="msg err" id="history-notice" role="status"></p><div class="tbl-wrap"><table><thead><tr><th>更新包 / 服务器</th><th>状态 / 进度</th><th>入库 / 视频数</th><th>开始时间</th><th>结束时间</th><th>详情</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+<footer class="pager"><span id="history-summary"></span><div><button id="history-prev">上一页</button> <button id="history-next">下一页</button></div></footer>
+</div>

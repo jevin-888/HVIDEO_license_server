@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "GET /health => 200",
+    "GET /api/config/all => 200",
+    "GET /admin => 200",
+    "POST /api/version/check => 200",
+    "GET /api/admin/versions => 401",
+    "POST /api/materials/upload => 401",
+    "GET /api/material-files/nonexistent?token=invalid => 401",
+    "GET /api/admin/versions?page=1&page_size=10 => 200",
+    "GET /api/materials => 200",
+    "GET /api/agent/info => 200",
+    "GET /api/admin/versions => 401"
+  ],
+  "count": 11,
+  "image": "sha256:6b580ba99cc7a8080c0028ca8f6bcc64e142cbd30248b5e72c84386d53fb7cbb",
+  "started": "2026-09-23T15:13:45.899005113Z",
+  "old_material_removed": true,
+  "local_storage_mounted": true,
+  "qiniu_environment_removed": true,
+  "temporary_session_removed": true
+}

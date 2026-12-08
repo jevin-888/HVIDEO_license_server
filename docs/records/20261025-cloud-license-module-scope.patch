@@ -1,0 +1,17 @@
+--- src/server-license-ui/app.js
++++ src/server-license-ui/app.js
+@@ -95,2 +95,2 @@
+-      modules: Array.from(document.querySelectorAll('input[name="module"]:checked'), node => node.value),
+-      enabled_layers: Array.from(document.querySelectorAll('input[name="enabled-layer"]:checked'), node => Number(node.value)),
++      modules: Array.from(panel.querySelectorAll('input[name="module"]:checked'), node => node.value),
++      enabled_layers: Array.from(panel.querySelectorAll('input[name="enabled-layer"]:checked'), node => Number(node.value)),
+@@ -103,2 +103,2 @@
+-    document.querySelectorAll('input[name="module"]').forEach(node => { node.checked = !!license?.modules?.includes(node.value); });
+-    document.querySelectorAll('input[name="enabled-layer"]').forEach(node => { node.checked = !!license?.enabled_layers?.includes(Number(node.value)); });
++    panel.querySelectorAll('input[name="module"]').forEach(node => { node.checked = !!license?.modules?.includes(node.value); });
++    panel.querySelectorAll('input[name="enabled-layer"]').forEach(node => { node.checked = !!license?.enabled_layers?.includes(Number(node.value)); });
+--- Dockerfile
++++ Dockerfile
+@@ -24 +24 @@
+-RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,target=/app/target cargo test --release --locked && cargo build --release --locked && cp target/release/license-server /app/license-server
++RUN cargo test --release --locked && cargo build --release --locked && cp target/release/license-server /app/license-server

@@ -1,0 +1,241 @@
+<section class="registry-panel card">
+      <div class="archive-header">
+        <div><span>服务器授权</span><strong id="archive-count">0 台服务器</strong></div>
+
+      </div>
+
+      <div class="archive-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="archive-search-input" type="search" placeholder="搜索场所、机器码、联系人" autocomplete="off">
+      </div>
+
+      <div class="archive-filters" role="tablist" aria-label="授权档案筛选">
+        <button type="button" class="active" role="tab" aria-selected="true" data-archive-filter="all">全部</button>
+        <button type="button" role="tab" aria-selected="false" data-archive-filter="pending">待授权</button>
+        <button type="button" role="tab" aria-selected="false" data-archive-filter="active">有效</button>
+        <button type="button" role="tab" aria-selected="false" data-archive-filter="expired">已到期</button>
+      </div>
+
+      <a class="table-action" href="/admin#server-updates" data-all-server-updates>全部服务器更新记录</a>
+      <p id="registry-refresh-status" class="registry-refresh-status" role="status">正在获取上报服务器…</p>
+      <div class="server-table-scroll"><table class="server-table" aria-label="服务器授权管理表">
+        <thead><tr><th>场所 / 服务器 ID</th><th>连接 / 最近上报</th><th>磁盘空间</th><th>授权状态</th><th>终端点数</th><th>授权到期</th><th>云端更新</th><th>操作</th></tr></thead>
+        <tbody id="archive-list" aria-live="polite"></tbody>
+      </table></div>
+      <div id="archive-empty" class="archive-empty">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H10l2 2h5.5A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-10Z"/><path d="M9 12h6m-3-3v6"/></svg>
+        <strong>等待服务器上报</strong>
+        <span>服务器启动后自动登记，选择服务器即可授权。</span>
+      </div>
+
+      </section>
+
+      <div class="content-grid">
+        <section class="form-panel card">
+          <form id="license-form">
+            <section class="form-section first-section">
+              <div class="section-title">
+                <span class="section-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h2m2 0h2m2 0h2M7 13h10M7 16h6"/></svg></span>
+                <div><h2>绑定服务器</h2><p>从上方管理表选择服务器，ID 自动填入</p></div>
+                <span class="required-tip">必填</span>
+              </div>
+              <label class="field machine-field">
+                <span class="label-text">服务器 ID</span>
+                <div class="input-action-row">
+                  <div class="input-with-icon">
+                    <svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+                    <input id="machine-code" readonly required maxlength="39" placeholder="请先从上方管理表选择服务器" autocomplete="off" spellcheck="false">
+                  </div>
+
+                </div>
+                <span id="machine-code-hint" class="field-hint">服务器 ID 来自启动上报，无需复制机器码或导入文件</span>
+              </label>
+            </section>
+
+            <section class="form-section">
+              <div class="section-title">
+                <span class="section-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+                <div><h2>授权资料</h2><p>用于标识客户归属和后续服务</p></div>
+              </div>
+              <div class="form-grid">
+                <label class="field field-wide"><span class="label-text">场所名称 <b>*</b></span><input id="venue-name" required placeholder="例如：星光量贩 KTV"></label>
+                <label class="field"><span class="label-text">联系人 <b>*</b></span><input id="contact" required placeholder="负责人姓名"></label>
+                <label class="field"><span class="label-text">联系电话 <b>*</b></span><input id="phone" required placeholder="手机或座机"></label>
+                <label class="field field-wide"><span class="label-text">详细地址 <b>*</b></span><input id="address" required placeholder="省 / 市 / 区 / 街道 / 门牌号"></label>
+              </div>
+            </section>
+
+            <section class="form-section scope-section">
+              <div class="section-title">
+                <span class="section-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <div><h2>授权配置</h2><p>设置可接入终端数量与使用期限</p></div>
+              </div>
+              <div class="scope-grid">
+                <label class="field">
+                  <span class="label-text">终端点数 <b>*</b></span>
+                  <div class="number-input-wrap"><input id="terminal-limit" type="number" required min="1" max="100000" value="20"><span>点</span></div>
+                </label>
+                <label class="field">
+                  <span class="label-text">到期日期 <b>*</b></span>
+                  <div class="expiry-input-wrap">
+                    <input id="expires-date" type="date" required>
+                    <div id="permanent-expiry-display" class="permanent-expiry-display" hidden>
+                      <span class="permanent-symbol">∞</span>
+                      <strong>永久</strong>
+                      <small>永不过期</small>
+                    </div>
+                  </div>
+                </label>
+              </div>
+              <div class="duration-bar">
+                <span>快捷设置</span>
+                <div id="server-quick-dates" class="quick-dates">
+                  <button type="button" data-months="1">1 个月</button>
+                  <button type="button" data-months="3">3 个月</button>
+                  <button type="button" data-months="6">6 个月</button>
+                  <button type="button" data-years="1" class="active">1 年</button>
+                  <button type="button" data-years="3">3 年</button>
+                  <button type="button" data-permanent="true">永久</button>
+                </div>
+              </div>
+              <div class="period-note">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v6m0-9h.01"/></svg>
+                <span>授权从 <strong id="issued-at-display">--</strong> 起生效，<span id="period-expiry-note">到期日 23:59:59 自动失效</span></span>
+              </div>
+            </section>
+
+            <section id="cloud-grant-section" class="form-section">
+              <div class="section-title"><div><h2>云端更新授权</h2><p>独立设置更新截止日期，到期不影响已下载歌曲</p></div></div>
+              <div class="form-grid">
+                <label class="cloud-grant-toggle"><input id="cloud-update-enabled" type="checkbox"> <span>授权云端更新</span></label>
+                <label class="field"><span class="label-text">云端更新到期日期</span><input id="cloud-update-expires" type="date" disabled></label>
+              </div>
+              <div class="duration-bar">
+                <span>快捷设置</span>
+                <div id="cloud-quick-dates" class="quick-dates" aria-label="云端更新期限快捷设置">
+                  <button type="button" data-cloud-months="1" disabled>1 个月</button>
+                  <button type="button" data-cloud-months="3" disabled>3 个月</button>
+                  <button type="button" data-cloud-months="6" disabled>6 个月</button>
+                  <button type="button" data-cloud-months="12" disabled>1 年</button>
+                  <button type="button" data-cloud-months="36" disabled>3 年</button>
+                  <button type="button" data-cloud-same disabled>同服务器到期</button>
+                </div>
+              </div>
+              <p id="cloud-date-hint" class="cloud-date-hint" role="status">勾选授权后，可快捷设置云端更新期限。</p>
+            </section>
+
+            <section class="form-section">
+              <div class="section-title"><div><h2>播放器授权范围</h2><p>没有有效本地授权的播放器使用此范围，每台终端占用一个点数</p></div></div>
+              <div class="form-grid">
+                <label class="field"><span class="label-text">输入通道数（0 表示不限）</span><input id="input-channel-count" type="number" min="0" max="2147483647" step="1" required></label>
+                <label class="field"><span class="label-text">商业模式</span><select id="usage-mode"><option value="buyout">正常销售</option><option value="rent">租赁</option><option value="installment">分期</option></select></label>
+              </div>
+              <p class="label-text">功能模块</p>
+              <div class="entitlement-options" id="license-modules"></div>
+              <p class="label-text">启用图层（至少选择一项）</p>
+              <div class="entitlement-options" id="license-layers"></div>
+            </section>
+            <div id="message" class="message" aria-live="polite"></div>
+            <footer class="form-actions">
+              <button type="reset" class="secondary-button">清空重填</button>
+              <button id="generate-button" type="submit" class="primary-button">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                签发并发布授权
+              </button>
+            </footer>
+          </form>
+        </section>
+
+        <aside class="preview-column">
+          <section class="preview-panel">
+            <div class="preview-heading">
+              <div><span>实时预览</span><h2>授权凭证</h2></div>
+              <span class="draft-badge">待签发</span>
+            </div>
+
+            <div class="license-card">
+              <div class="card-glow"></div>
+              <div class="card-top">
+                <div class="mini-brand"><span>H</span><strong>HVIDEO</strong></div>
+                <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="11" rx="3"/></svg>
+              </div>
+              <div class="card-label">SERVER LICENSE</div>
+              <h3 id="preview-venue">未填写场所名称</h3>
+              <p id="preview-machine">等待输入服务器 ID</p>
+              <div class="card-stats">
+                <div><span>终端容量</span><strong id="preview-limit">20 点</strong></div>
+                <div><span>授权期限</span><strong id="preview-duration">1 年</strong></div>
+              </div>
+            </div>
+
+            <dl class="license-details">
+              <div><dt>联系人</dt><dd id="preview-contact">—</dd></div>
+              <div><dt>联系电话</dt><dd id="preview-phone">—</dd></div>
+              <div class="wide"><dt>场所地址</dt><dd id="preview-address">—</dd></div>
+              <div><dt>生效日期</dt><dd id="preview-issued">—</dd></div>
+              <div><dt>到期日期</dt><dd id="preview-expires">—</dd></div>
+              <div class="wide"><dt>云端更新</dt><dd id="preview-cloud-update">未授权</dd></div>
+            </dl>
+          </section>
+
+          <section class="help-panel">
+            <div class="help-title"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5.2c0 5 3.2 8.4 8 9.8 4.8-1.4 8-4.8 8-9.8V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><div><strong>签发说明</strong><span>云端优先，本地保底</span></div></div>
+            <ol>
+              <li><span>1</span>启动服务器，自动上报 ID</li>
+              <li><span>2</span>选择待授权服务器，设置并发布授权</li>
+              <li><span>3</span>服务器自动读取云端授权并生效</li>
+            </ol>
+            <div class="warning"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><span><strong>签发后自动生效</strong>签发后约一分钟内同步到在线服务器。</span></div>
+          </section>
+        </aside>
+      </div>
+    
+  
+
+  <div id="archive-modal" class="archive-modal" aria-hidden="true">
+    <div class="archive-modal-backdrop" data-close-archive-modal></div>
+    <section class="archive-dialog" role="dialog" aria-modal="true" aria-labelledby="archive-dialog-title">
+      <header class="archive-dialog-header">
+        <div>
+          <span>授权档案详情</span>
+          <h2 id="archive-dialog-title">服务器授权详情</h2>
+        </div>
+        <button type="button" class="modal-close-button" data-close-archive-modal aria-label="关闭">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <section class="archive-history-section" aria-labelledby="archive-history-title">
+        <div class="archive-history-heading"><h3 id="archive-history-title">授权历史</h3><span id="archive-history-count">0 次签发</span></div>
+        <p>按最近签发排序，点击记录查看详情或使用该次资料续签。</p>
+        <div id="archive-history" class="archive-history"></div>
+      </section>
+      <div id="detail-status-box" class="archive-dialog-status">
+        <span id="detail-status-dot"></span>
+        <strong id="detail-status">授权状态</strong>
+        <small id="detail-status-hint">—</small>
+      </div>
+      <dl class="archive-detail-grid">
+        <div class="wide"><dt>场所名称</dt><dd id="detail-venue">—</dd></div>
+        <div class="wide"><dt>服务器 ID</dt><dd id="detail-machine" class="mono">—</dd></div>
+        <div><dt>联系人</dt><dd id="detail-contact">—</dd></div>
+        <div><dt>联系电话</dt><dd id="detail-phone">—</dd></div>
+        <div class="wide"><dt>场所地址</dt><dd id="detail-address">—</dd></div>
+        <div><dt>终端点数</dt><dd id="detail-limit">—</dd></div>
+        <div><dt>授权期限</dt><dd id="detail-period">—</dd></div>
+        <div><dt>签发时间</dt><dd id="detail-issued">—</dd></div>
+        <div><dt>到期时间</dt><dd id="detail-expires">—</dd></div>
+        <div class="wide"><dt>授权编号</dt><dd id="detail-license-id" class="mono">—</dd></div>
+        <div class="wide"><dt>授权文件</dt><dd id="detail-file-path" class="file-path">—</dd></div>
+        <div class="wide"><dt>云端更新</dt><dd id="detail-cloud-update">未授权</dd></div>
+        <div class="wide"><dt>播放器授权范围</dt><dd id="detail-player-license"></dd></div>
+      </dl>
+      <footer class="archive-dialog-actions">
+        <button type="button" class="secondary-button" data-close-archive-modal>关闭</button>
+        <button id="download-license-button" type="button" class="secondary-button">下载授权文件</button>
+        <button id="renew-license-button" type="button" class="primary-button">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+          使用此资料续签
+        </button>
+      </footer>
+    </section>
+  </div>

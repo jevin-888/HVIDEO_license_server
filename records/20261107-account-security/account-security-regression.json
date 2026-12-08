@@ -1,0 +1,9 @@
+{
+  "passed": [
+    "password change and audit require authentication; agents cannot read audit",
+    "success/unknown/wrong-password/disabled records, peer IP anti-spoofing, filters and pagination",
+    "audit write failure rolls back the new login session",
+    "admin changes password; all old access/refresh sessions revoked; new credentials work; other users unaffected"
+  ],
+  "total": 4
+}

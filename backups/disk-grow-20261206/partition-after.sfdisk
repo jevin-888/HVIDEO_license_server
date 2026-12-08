@@ -1,0 +1,11 @@
+label: gpt
+label-id: ECD5F3B2-3FB9-46BF-A52E-BD388CC6FB90
+device: /dev/vda
+unit: sectors
+first-lba: 34
+last-lba: 419430366
+sector-size: 512
+
+/dev/vda1 : start=        2048, size=        2048, type=21686148-6449-6E6F-744E-656564454649, uuid=ADA4E3BC-29CC-454E-B294-1FD51E0FC31E
+/dev/vda2 : start=        4096, size=      409600, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=AFCAFDB6-C93A-488D-A6F8-99192B1E36DB
+/dev/vda3 : start=      413696, size=   419016671, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=7ECEBC81-A9D3-48FE-B07A-C9CB2C9F147E

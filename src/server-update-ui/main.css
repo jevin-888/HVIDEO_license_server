@@ -1,0 +1,14 @@
+#panel-server-updates .toolbar {margin-top:1rem}
+#panel-server-updates #history-machine {width:24rem;max-width:100%}
+#panel-server-updates td {vertical-align:top;min-width:100px}
+#panel-server-updates td:first-child {min-width:210px}
+#panel-server-updates .name {font-weight:600;margin-bottom:5px}
+#panel-server-updates .sub {color:#6b7280;font-size:.78rem;overflow-wrap:anywhere}
+#panel-server-updates .ok {color:#16a34a}
+#panel-server-updates .bad {color:#dc2626}
+#panel-server-updates .busy {color:#d97706}
+#panel-server-updates progress {width:100px;height:6px;accent-color:#2563eb}
+#panel-server-updates details {max-width:430px}
+#panel-server-updates summary {cursor:pointer;white-space:nowrap;color:#2563eb}
+#panel-server-updates .detail {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;line-height:1.7;margin-top:10px}
+#panel-server-updates .pager {justify-content:space-between}

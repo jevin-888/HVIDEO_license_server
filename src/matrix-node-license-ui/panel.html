@@ -1,0 +1,13 @@
+<section class="card" id="matrix-node-license-panel">
+  <style>
+    #matrix-node-license-panel .matrix-node-license-action{min-width:290px}
+    #matrix-node-license-panel .matrix-node-license-quick-dates{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}
+    #matrix-node-license-panel .matrix-node-license-quick-dates button{padding:3px 6px;border:1px solid #cbd5e1;border-radius:4px;background:#f8fafc;color:#334155;font-size:12px;cursor:pointer}
+    #matrix-node-license-panel .matrix-node-license-quick-dates button.active{border-color:#2563eb;background:#2563eb;color:#fff}
+    #matrix-node-license-panel .matrix-node-license-expiry{max-width:170px}
+    @media(max-width:600px){#matrix-node-license-panel .matrix-node-license-action{min-width:250px}}
+  </style>
+  <h2 class="card-title">分布式矩阵节点</h2>
+  <div class="toolbar"><button type="button" class="btn btn-primary" id="matrix-node-license-refresh">刷新节点</button><span id="matrix-node-license-message" class="msg" role="status"></span></div>
+  <div class="tbl-wrap"><table><thead><tr><th>硬件序列号</th><th>在线</th><th>首次登记</th><th>最近上报</th><th>授权状态</th><th>到期时间</th><th>签发授权</th></tr></thead><tbody id="matrix-node-license-rows"></tbody></table></div>
+</section>

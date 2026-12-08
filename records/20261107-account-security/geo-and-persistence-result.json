@@ -1,0 +1,7 @@
+{
+  "trusted_proxy_peer": "172.17.0.1",
+  "forwarded_ip": "60.205.127.117",
+  "region": "中国 / 北京市 / 北京",
+  "migration_restart_keeps_audit": true,
+  "business_restore_keeps_audit": true
+}

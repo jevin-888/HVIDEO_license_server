@@ -1,0 +1,5 @@
+NAME           SIZE TYPE FSTYPE MOUNTPOINTS
+vda    214748364800 disk        
+├─vda1      1048576 part        
+├─vda2    209715200 part vfat   /boot/efi
+└─vda3  42737843712 part ext4   /

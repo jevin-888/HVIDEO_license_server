@@ -1,0 +1,40 @@
+<style>
+#panel-h265 section{padding:20px;max-width:1440px;margin:auto}
+#panel-h265 h2{font-size:24px;margin:4px 0 10px}#panel-h265 h3{margin:24px 0 12px}
+#panel-h265 p{margin:10px 0;line-height:1.7}#panel-h265 a{color:#2563eb;text-decoration:none;margin-right:12px}
+#panel-h265 button{border:1px solid #cbd5e1;border-radius:6px;padding:7px 14px;background:#fff;color:#1e293b;cursor:pointer;margin:4px}
+#panel-h265 button:hover{background:#eff6ff;border-color:#3b82f6}#panel-h265 button[type=submit]{background:#2563eb;border-color:#2563eb;color:#fff}
+#panel-h265 button:disabled{opacity:.5;cursor:wait}#panel-h265 input:not([type=checkbox]),#panel-h265 textarea{box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:8px;background:#fff;color:#1e293b;max-width:100%;font:inherit}
+#panel-h265 label{display:inline-flex;align-items:center;gap:8px;margin:6px 12px 6px 0}#panel-h265 textarea{min-width:300px;vertical-align:middle}
+#panel-h265 form{background:#fff;border:1px solid #dce3ed;border-radius:10px;padding:18px;margin:14px 0}
+#panel-h265 table{border-collapse:collapse;background:#fff;margin:14px 0;border-radius:8px;overflow:hidden}#panel-h265 td,#panel-h265 th{padding:12px;text-align:left;border-bottom:1px solid #edf0f5;line-height:1.6}
+#panel-h265 th{background:#f8fafc;color:#475569}#panel-h265 td:first-child{overflow-wrap:anywhere}#panel-h265 progress{margin-left:12px}
+</style>
+<section>
+  <h2>H.265 软件</h2>
+  <p>电脑启动软件后自动登记。选择电脑可授权、续期或停用；变更最迟五分钟生效。</p>
+  <p><a href="/h265" target="_blank" rel="noopener">打开软件下载页面</a> <button id="h265-refresh" type="button">刷新列表</button></p>
+  <p id="h265-message" role="status"></p>
+  <h3>注册管理</h3>
+  <input id="h265-search" placeholder="搜索机器码、电脑或客户" style="width:320px">
+  <div style="overflow:auto"><table style="width:100%"><thead><tr><th>电脑 / 机器码</th><th>客户</th><th>版本</th><th>最后连接</th><th>授权</th><th>操作</th></tr></thead><tbody id="h265-clients"></tbody></table></div>
+  <form id="h265-grant" hidden style="padding:16px;border:1px solid #ccc;margin:16px 0">
+    <h3 id="h265-selected"></h3>
+    <label>客户 <input id="h265-customer" maxlength="128"></label>
+    <label>备注 <input id="h265-note" maxlength="512"></label>
+    <label><input id="h265-enabled" type="checkbox">启用授权</label>
+    <label><input id="h265-permanent" type="checkbox">永久</label>
+    <label>到期时间 <input id="h265-expiry" type="datetime-local"></label>
+    <button type="submit">保存授权</button><button id="h265-cancel" type="button">取消</button>
+  </form>
+  <h3>版本下载管理</h3>
+  <form id="h265-upload">
+    <label>版本 <input id="h265-version" placeholder="1.1.0" pattern="[0-9]+\.[0-9]+\.[0-9]+" required></label>
+    <label>程序 <input id="h265-file" type="file" accept=".exe" required></label>
+    <p>文件名须为 hvideo-h265-版本号.exe，最大 512 MB。上传成功即发布。</p>
+    <label>更新说明 <textarea id="h265-notes" maxlength="2000" rows="2"></textarea></label>
+    <button type="submit">上传并发布</button>
+    <progress id="h265-progress" value="0" max="100" hidden></progress>
+  </form>
+  <div style="overflow:auto"><table style="width:100%"><thead><tr><th>版本</th><th>大小</th><th>更新说明</th><th>状态</th><th>操作</th></tr></thead><tbody id="h265-releases"></tbody></table></div>
+</section>

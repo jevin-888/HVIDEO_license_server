@@ -1,0 +1,16 @@
+{
+  "serial": "H202609291010 · localhost",
+  "expiry": "2030-12-31",
+  "customer": "1",
+  "modules": [
+    "TV",
+    "投屏",
+    "霸屏",
+    "fusion",
+    "scene",
+    "vod"
+  ],
+  "historyRows": 7,
+  "currentRow": "H20260929101012026/11/2 17:28:46 至 2030/12/31 12:00:00TV、投屏、霸屏、fusion、scene、vod设备导入 · 当前云端授权 · 2026/11/2 17:29:00续签下载",
+  "pageErrors": []
+}
